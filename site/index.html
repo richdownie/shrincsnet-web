@@ -61,7 +61,7 @@
   h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 8px; font-weight: 650; letter-spacing: -.01em; }
   .intro .sub { margin: 0 0 20px; font: 600 .95rem var(--mono); color: var(--accent); letter-spacing: .02em; }
   .intro p { margin: 0 0 var(--gap); color: var(--muted); font-size: 1.03rem; }
-  .stat { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; font: .88rem var(--mono); color: var(--muted); }
+  .stat { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 28px; font: .88rem var(--mono); color: var(--muted); }
   .stat > div { white-space: nowrap; }
   .stat span { color: var(--text); }
   .stat .bad { color: #e5664f; }
@@ -168,7 +168,7 @@
   @keyframes blkin { from { opacity: 0; transform: translateX(-16px); } }
   @keyframes blkglow { from { border-color: var(--accent); } }
   @media (prefers-reduced-motion: reduce) { .blk.in, .blk.in .bx { animation: none; } }
-  .chain-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 26px; font: .72rem var(--mono); color: var(--muted); }
+  .chain-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 14px; font: .72rem var(--mono); color: var(--muted); }
   .chain-key i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
   @keyframes flash { from { background: #2a2217; } to { background: transparent; } }
   .w-tx { width: 200px; } .w-blk { width: 100px; } .w-age { width: 90px; text-align: right !important; }
@@ -219,6 +219,7 @@
   <div class="intro">
     <div class="chain" id="chain" aria-label="Next block and latest blocks"></div>
     <div class="chain-key"><span>fill = block weight used</span><span><i></i>contains P2MR transactions</span><span>blocks every ~150 s</span></div>
+    <div class="stat"><div>height <span id="tip">–</span></div><div>tripwire <span id="tw">–</span></div><div>peers <span id="peers">–</span></div><div>block interval <span>150 s</span></div><div>p2mr active from <span>1</span></div><div>hashcover active from <span>1850</span></div></div>
     <h1>Bitcoin Post-Quantum Signet Test Network</h1>
     <p class="sub">Post Quantum Script Enabled</p>
     <p>A custom signet running <a href="#proposals">two post-quantum soft-fork proposals side by side</a> on one chain:</p>
@@ -233,7 +234,6 @@
     <p>SHRINCS here is the scheme specified by the <a href="https://github.com/bitcoin/bips/pull/2407">SHRINCS BIP</a> (bitcoin/bips#2407, draft 0.2.0).
       The node verifies, and the wallets sign, exactly as that BIP specifies.</p>
     <p>Test coins only. The consensus code has not been reviewed.</p>
-    <div class="stat"><div>height <span id="tip">–</span></div><div>tripwire <span id="tw">–</span></div><div>peers <span id="peers">–</span></div><div>block interval <span>150 s</span></div><div>p2mr active from <span>1</span></div><div>hashcover active from <span>1850</span></div></div>
   </div>
 
   <section id="proposals">
