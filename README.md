@@ -146,11 +146,15 @@ completed request for 5 minutes) or falls more than 5 blocks behind the node.
 
 No credentials are in this repository. The services read them at runtime:
 
-- **bitcoind RPC**: `rpcauth=` lines are removed from `deploy/config/bitcoin.conf`. Generate your
-  own with `share/rpcauth/rpcauth.py` from the bitcoin source tree.
-- **mempool-electrs**: bitcoind RPC `user:password` in `/etc/mempool-electrs/signet/.cookie`
+- **bitcoind RPC**: `rpcauth=` lines are removed from `deploy/config/bitcoin.conf`. Generate one
+  per user (`faucet`, `explorer`, `electrs`, `mcp`, `feed`) with `share/rpcauth/rpcauth.py` from the
+  bitcoin source tree. Each user has an `rpcwhitelist` in that file with only the calls its service
+  makes; none of them can reach the signer or faucet wallet except `faucet` (its eight calls). When
+  a service starts using a new RPC, add it to that user's line, or the call fails with HTTP 403.
+- **mempool-electrs**: bitcoind RPC `electrs:password` in `/etc/mempool-electrs/signet/.cookie`
   (`root:mempool-electrs`, 0640), read at runtime instead of passed on the command line.
-- **MCP server and feed**: RPC password via systemd `LoadCredential=rpcpass:...`.
+- **MCP server and feed**: RPC users `mcp` and `feed`; passwords via systemd
+  `LoadCredential=rpcpass:/etc/shrincsnet/rpcpass-{mcp,feed}` (root, 0600).
 - **Faucet**: `RPC_PASSWORD` and `HMAC_SECRET` from `/etc/p2mr-faucet/faucet.env` (template only here).
 - **Block signer**: the signing key lives in bitcoind's `signer` wallet and never leaves the node.
 - **mempool backend config** is not included; see the mempool repo's `mempool-config.sample.json`.

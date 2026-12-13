@@ -30,7 +30,7 @@ const FAUCET_TOKEN = (() => {
   return process.env.FAUCET_TOKEN ?? '';
 })();
 const LLMS_FULL = readFileSync(process.env.LLMS_FULL ?? `${HERE}llms-full.txt`, 'utf8');
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const TREE_DEPTH = 64;
 const BACKUP_FORMAT = 'shrincsnet-wallet-backup';
 
@@ -601,7 +601,7 @@ Without shrincs_counter SHRINCS signs statelessly (5,777 B, always safe). With s
   server.registerPrompt('p2mr_walkthrough', {
     title: 'Try a P2MR spend', description: 'Create a wallet, fund it, and spend through both leaves.',
   }, () => ({ messages: [{ role: 'user', content: { type: 'text', text:
-    'Using the shrincsnet tools: create a P2MR wallet, claim 0.001 sBTC from the faucet to it, wait for it to confirm (blocks every ~150 s; poll wallet_status), then send 20,000 sats back to the same address through the PQC leaf with shrincs_counter 0, and once that confirms send 10,000 sats through the ECC leaf. Report each txid, signature size and fee.' } }] }));
+    'Using the shrincsnet tools: create a P2MR wallet, claim 0.001 sBTC from the faucet to it, wait for it to confirm (blocks every ~150 s; poll wallet_status), then send 20,000 sats back to the same address through the PQC leaf (leave shrincs_counter out, so the SHRINCS signature is stateless and no counter can be reused), and once that confirms send 10,000 sats through the ECC leaf. Report each txid, signature size and fee.' } }] }));
 
   return server;
 }
